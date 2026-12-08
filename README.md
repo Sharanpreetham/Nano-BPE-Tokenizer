@@ -1,23 +1,40 @@
-Overview
-Neural networks cannot process raw English text; they require numbers. While basic character-level models use simple string-to-integer dictionaries, modern Large Language Models (like GPT-4) rely on highly compressed subword vocabularies.
+# Inside the Tokenizer
 
-This repository explores the tokenization pipeline by implementing Byte Pair Encoding (BPE) from the ground up.
+![Inside the Tokenizer — Watch text become a learned vocabulary.](docs/banner.svg)
 
-🚧 Current Status: Work in Progress 🚧
-This notebook is an active scratchpad for understanding tokenization mechanics. Currently, the implementation covers the foundational BPE algorithm, but is still being expanded to fully match production-level tokenizers.
+Byte pair encoding from UTF-8 bytes to merged tokens. Step through pair counts, merge order and decoding, then compare the notebook exploration with production tokenizers.
 
-Key Features Explored
-UTF-8 Byte Encoding: Translating raw strings into their foundational byte representations.
+**[Explore the visual demo](docs/index.html)** · **[Read the notebook](TOKENIZER.ipynb)** · **[See the project collection](https://github.com/Sharanpreetham/SharanPreetham)**
 
-Iterative Merging: Calculating the frequency of adjacent byte pairs and recursively merging the most common pairs into new, single tokens to shrink the sequence length.
+The browser explorer runs locally: download this repository, then open `docs/index.html`. GitHub displays HTML source rather than executing it. The explorer is an educational companion; its toy examples are labelled separately from notebook results.
 
-Compression Analytics: Tracking the exact sequence reduction and calculating the compression ratio achieved by the custom vocabulary.
+## What is implemented
 
-Regex Pre-Tokenization: Analyzing the specific regular expressions used in models like GPT-2 and GPT-4 to split text before applying BPE, which prevents suboptimal merges across distinct word boundaries.
+`tokenizer.py` extracts the core algorithm into a dependency-free module. It learns merges, encodes new text using merge ranks and decodes back to the original UTF-8 string. The notebook also explores regex splitting and tiktoken.
 
-Industry Comparisons: Utilizing OpenAI's tiktoken library (specifically cl100k_base) to benchmark the custom implementation against production standards.
+## Run it
 
-Next Steps
-Exploring the sentencepiece library for advanced subword tokenization strategies.
+Use Python 3.12 in a virtual environment. From this repository's root:
 
-Exporting the finalized custom vocabulary to integrate with a PyTorch language model, replacing basic character-level encoding with dense subword tokens.
+```shell
+python tokenizer.py --text "banana bandana banana" --merges 8
+python -m unittest -v
+```
+
+The core command needs only the Python standard library. For the notebook, install `requirements.txt` and open it with JupyterLab.
+
+## Evidence and limits
+
+Tests cover Unicode round trips, empty input, unseen text, overlapping pairs, retraining, and the two-token merge boundary. Compression counts are computed from the entered text, not a claimed general benchmark.
+
+The core tokenizer has no production vocabulary, special-token policy, or serialized model format. Notebook regex experiments are separate from the core BPE implementation.
+
+
+
+## A useful question to explore
+
+**Why must encoding reuse learned merge ranks instead of recounting frequent pairs?** The source and visual explorer show the mechanics behind the answer.
+
+## Learning context
+
+This is a learning implementation in the progression covered by Andrej Karpathy's [makemore](https://github.com/karpathy/makemore) and [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html). The repository demonstrates implementation practice and investigation; it is not presented as a novel architecture. External datasets and dependencies retain their own terms.

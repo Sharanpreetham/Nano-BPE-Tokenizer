@@ -1,0 +1,4 @@
+jupyterlab
+regex
+tiktoken
+sentencepiece
