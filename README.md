@@ -1,12 +1,12 @@
 # Inside the Tokenizer
 
-![Inside the Tokenizer — Watch text become a learned vocabulary.](docs/banner.svg)
+![Banana shown as single bytes, then with both occurrences of a n merged](docs/cover.png)
 
 Byte pair encoding from UTF-8 bytes to merged tokens. Step through pair counts, merge order and decoding, then compare the notebook exploration with production tokenizers.
 
-**[Explore the visual demo](docs/index.html)** · **[Read the notebook](TOKENIZER.ipynb)** · **[See the project collection](https://github.com/Sharanpreetham/SharanPreetham)**
+**[Get the browser explorer](docs/index.html)** · **[Read the notebook](TOKENIZER.ipynb)** · **[See the project collection](https://github.com/Sharanpreetham/SharanPreetham)**
 
-The browser explorer runs locally: download this repository, then open `docs/index.html`. GitHub displays HTML source rather than executing it. The explorer is an educational companion; its toy examples are labelled separately from notebook results.
+To run the browser explorer, download this repository and open `docs/index.html`. It uses small examples you can change and replay.
 
 ## What is implemented
 
@@ -29,11 +29,12 @@ Tests cover Unicode round trips, empty input, unseen text, overlapping pairs, re
 
 The core tokenizer has no production vocabulary, special-token policy, or serialized model format. Notebook regex experiments are separate from the core BPE implementation.
 
+<details>
+<summary>Take one merge on banana</summary>
 
+With the first-occurrence tie rule, the pair `a` followed by `n` is selected. Both instances become one token per pair, while decoding returns `banana`.
 
-## A useful question to explore
-
-**Why must encoding reuse learned merge ranks instead of recounting frequent pairs?** The source and visual explorer show the mechanics behind the answer.
+</details>
 
 ## Learning context
 
